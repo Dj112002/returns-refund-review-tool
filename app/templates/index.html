@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Returns &amp; Refund Review</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+    </div>
+    <div>
+      <h1>Returns &amp; Refund Review</h1>
+      <p class="sub">Rules decide. AI only explains. You approve.</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="pill pill-glass" title="{{ notice }}"><span class="dot dot-amber"></span>Fictional policy</span>
+    <span class="pill pill-glass">
+      <span class="dot {{ 'dot-green' if llm_enabled else 'dot-grey' }}"></span>
+      {{ ('AI drafts · ' ~ model) if llm_enabled else 'AI off · template replies' }}
+    </span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============ Sidebar: case intake ============ -->
+  <aside class="sidebar">
+    <section class="card" aria-labelledby="samples-h">
+      <div class="card-head">
+        <h2 id="samples-h"><span class="step">1</span>Pick a sample case</h2>
+        <span class="muted small">{{ cases|length }} synthetic</span>
+      </div>
+      <div class="sample-list" id="sample-list" role="listbox" aria-label="Sample cases">
+        {% for c in cases %}
+        <button type="button" class="sample" role="option" data-case="{{ c.case_id }}">
+          <span class="sample-id">{{ c.case_id }}</span>
+          <span class="sample-body">
+            <span class="sample-title">{{ c.title }}</span>
+            <span class="sample-meta">{{ c.return_reason.replace('_', ' ')|capitalize }} · {{ 'photo provided' if c.evidence_status == 'photo_provided' else 'no evidence' }}</span>
+          </span>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="intake-h">
+      <div class="card-head">
+        <h2 id="intake-h"><span class="step">2</span>…or enter a case</h2>
+        <button type="button" class="link-btn" id="clear-btn">Clear</button>
+      </div>
+      <form id="case-form" autocomplete="off">
+        <label for="order_id">Order ID</label>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="order_id" name="order_id" required maxlength="64" spellcheck="false" placeholder="32-character Olist order ID">
+        </div>
+
+        <label for="customer_message">Customer message</label>
+        <textarea id="customer_message" name="customer_message" rows="3" required maxlength="4000" placeholder="Paste what the customer wrote…"></textarea>
+
+        <span class="label">Return reason</span>
+        <div class="seg seg-3" role="radiogroup" aria-label="Return reason">
+          {% set reason_icons = {'change_of_mind': '↺', 'damaged_item': '⚠', 'other': '…'} %}
+          {% set reason_names = {'change_of_mind': 'Change of mind', 'damaged_item': 'Damaged item', 'other': 'Other'} %}
+          {% for r in reasons %}
+          <label class="seg-opt">
+            <input type="radio" name="return_reason" value="{{ r }}" {{ 'checked' if loop.first }}>
+            <span><i aria-hidden="true">{{ reason_icons.get(r, '') }}</i>{{ reason_names.get(r, r) }}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+        <span class="label">Evidence</span>
+        <div class="seg seg-2" role="radiogroup" aria-label="Evidence status">
+          {% for e in evidence %}
+          <label class="seg-opt">
+            <input type="radio" name="evidence_status" value="{{ e }}" {{ 'checked' if loop.first }}>
+            <span>{{ 'No evidence' if e == 'none' else 'Photo provided' }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <p id="evidence-tip" class="tip" hidden>Damage claims need a photo, so you'll get “evidence needed” without one.</p>
+
+        <div id="case-mode" class="mode"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="evaluate-btn">
+          <span class="btn-label">Evaluate case</span><kbd>⌘ ↵</kbd>
+        </button>
+      </form>
+      <p id="form-error" class="alert alert-error" role="alert" hidden></p>
+    </section>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <section id="empty" class="card empty-state">
+      <svg class="empty-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="18" width="70" height="56" rx="8" fill="#e8edff"/><rect x="20" y="30" width="40" height="6" rx="3" fill="#b9c6ff"/><rect x="20" y="42" width="30" height="6" rx="3" fill="#d3dbff"/><rect x="20" y="54" width="36" height="6" rx="3" fill="#d3dbff"/><circle cx="86" cy="56" r="20" fill="#4f6bed"/><path d="M77 56l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Ready to review a return</h2>
+      <p class="muted">Choose a sample case on the left, or enter an order ID and the customer's message.</p>
+      <ol class="how">
+        <li><b>Facts</b><span>Order data is looked up from the database. Nothing is guessed.</span></li>
+        <li><b>Rules</b><span>Python applies the policy version that matches the purchase date.</span></li>
+        <li><b>Review</b><span>Edit the reply, then approve or override with a reason.</span></li>
+      </ol>
+    </section>
+
+    <div id="loading" class="card loading" hidden><span class="spinner"></span>Evaluating case…</div>
+
+    <div id="results" hidden>
+      <!-- Hero: recommendation -->
+      <section id="hero" class="hero" aria-live="polite"></section>
+
+      <div class="grid">
+        <div class="col">
+        <section class="card c-facts" aria-labelledby="facts-h">
+          <div class="card-head"><h2 id="facts-h">Order facts</h2><span id="facts-badge"></span></div>
+          <div id="facts"></div>
+        </section>
+        <section class="card c-policy" aria-labelledby="policy-h">
+          <div class="card-head"><h2 id="policy-h">Policy &amp; cited clauses</h2><span class="chip chip-amber">fictional</span></div>
+          <div id="policy"></div>
+        </section>
+        </div>
+
+        <div class="col">
+        <section class="card c-trace" aria-labelledby="trace-h">
+          <div class="card-head"><h2 id="trace-h">How the rules decided</h2></div>
+          <div id="trace"></div>
+        </section>
+
+        <section class="card reply-card c-reply" aria-labelledby="reply-h">
+          <div class="card-head">
+            <h2 id="reply-h">Reply &amp; decision</h2>
+            <button type="button" class="link-btn" id="copy-btn">Copy reply</button>
+          </div>
+          <p id="draft-source" class="source"></p>
+          <label for="reply" class="sr-only">Reply text</label>
+          <textarea id="reply" rows="11"></textarea>
+          <p class="muted small">Editable. Nothing is sent automatically.</p>
+
+          <span class="label">Final result</span>
+          <div class="seg seg-4 decision" role="radiogroup" aria-label="Final result" id="decision">
+            {% for s in statuses %}
+            <label class="seg-opt seg-{{ s }}">
+              <input type="radio" name="final_status" value="{{ s }}">
+              <span>{{ s.replace('_', ' ')|capitalize }}<em class="rec">recommended</em></span>
+            </label>
+            {% endfor %}
+          </div>
+
+          <div id="override-wrap" class="override" hidden>
+            <label for="override_reason">Why are you overriding the rules? <b class="req">required</b></label>
+            <textarea id="override_reason" rows="2" maxlength="1000" placeholder="e.g. Customer sent the photo by phone"></textarea>
+            <p class="tip">The reply above still reflects the original recommendation, so edit it to match.</p>
+          </div>
+
+          <div class="actionbar">
+            <button class="btn btn-primary" id="save-btn">Approve review</button>
+            <span class="muted small">Records the decision only. No refund is issued and no reply is sent.</span>
+          </div>
+
+          <h3 class="subhead">Audit trail</h3>
+          <div id="audit"></div>
+        </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<footer class="foot">
+  Order facts come from the public Olist dataset. Region and channel are source-level assumptions.
+  Seeded case messages, timestamps, reasons and evidence are synthetic. {{ notice }}
+</footer>
+<script src="{{ url_for('static', path='app.js') }}"></script>
+</body>
+</html>

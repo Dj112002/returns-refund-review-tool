@@ -1,0 +1,740 @@
+{
+ "meta": {
+  "description": "Self-contained demo fixture for the Returns and Refund Review Tool.",
+  "olist_source_files": [
+   "olist_customers_dataset.csv",
+   "olist_order_items_dataset.csv",
+   "olist_orders_dataset.csv",
+   "olist_products_dataset.csv",
+   "product_category_name_translation.csv"
+  ],
+  "olist_facts_note": "olist_facts rows are copied verbatim (selected columns only) from the Brazilian E-Commerce Public Dataset by Olist. Blank values are null.",
+  "source_level_assumptions": {
+   "region": "BR",
+   "channel": "olist_marketplace",
+   "note": "Not CSV columns. Applied to every Olist order as documented assumptions."
+  },
+  "synthetic_note": "synthetic_cases (messages, reasons, evidence, case_received_at, labels) are invented for the demo. Times are America/Sao_Paulo.",
+  "extra_lookup_orders": [
+   "4821d5af4c2ac98b0f70e47c5d845520",
+   "00310b0c75bb13015ec4d82d341865a4",
+   "010c995323bc17d8156fbe2c37fed63e",
+   "000576fe39319847cbb9d288c5617fa6"
+  ]
+ },
+ "olist_facts": {
+  "orders": [
+   {
+    "order_id": "000229ec398224ef6ca0657da4fc703e",
+    "customer_id": "6489ae5e4333f3693df5ad4372dab6d3",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-01-14 14:33:31",
+    "order_delivered_customer_date": "2018-01-22 13:19:16",
+    "order_estimated_delivery_date": "2018-02-05 00:00:00"
+   },
+   {
+    "order_id": "00048cc3ae777c65dbb7d2a0634bc1ea",
+    "customer_id": "816cbea969fe5b689b39cfc97a506742",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-05-15 21:42:34",
+    "order_delivered_customer_date": "2017-05-22 13:44:35",
+    "order_estimated_delivery_date": "2017-06-06 00:00:00"
+   },
+   {
+    "order_id": "000576fe39319847cbb9d288c5617fa6",
+    "customer_id": "9ed5e522dd9dd85b4af4a077526d8117",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-07-04 12:08:27",
+    "order_delivered_customer_date": "2018-07-09 14:04:07",
+    "order_estimated_delivery_date": "2018-07-25 00:00:00"
+   },
+   {
+    "order_id": "0005a1a1728c9d785b8e2b08b904576c",
+    "customer_id": "16150771dfd4776261284213b89c304e",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-03-19 18:40:33",
+    "order_delivered_customer_date": "2018-03-29 18:17:31",
+    "order_estimated_delivery_date": "2018-03-29 00:00:00"
+   },
+   {
+    "order_id": "00061f2a7bc09da83e415a52dc8a4af1",
+    "customer_id": "c6fc061d86fab1e2b2eac259bac71a49",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-03-24 22:16:10",
+    "order_delivered_customer_date": "2018-03-29 00:04:19",
+    "order_estimated_delivery_date": "2018-04-09 00:00:00"
+   },
+   {
+    "order_id": "0006ec9db01a64e59a68b2c340bf65a7",
+    "customer_id": "5d178120c29c61748ea95bac23cb8f25",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-07-24 17:04:17",
+    "order_delivered_customer_date": "2018-07-31 01:04:15",
+    "order_estimated_delivery_date": "2018-08-22 00:00:00"
+   },
+   {
+    "order_id": "00125cb692d04887809806618a2a145f",
+    "customer_id": "8afb90a97ee661103014329b1bcea1a2",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-03-23 12:21:17",
+    "order_delivered_customer_date": "2017-04-07 15:32:47",
+    "order_estimated_delivery_date": "2017-04-20 00:00:00"
+   },
+   {
+    "order_id": "001b76dd48a5b1eee3e87778daa40df8",
+    "customer_id": "a62843b08086d1629415a203a7fd419d",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-03-26 17:42:53",
+    "order_delivered_customer_date": "2018-04-06 18:36:23",
+    "order_estimated_delivery_date": "2018-04-27 00:00:00"
+   },
+   {
+    "order_id": "0030d783f979fbc5981e75613b057344",
+    "customer_id": "84ddc138522822dfb51b603c2f466a18",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-11-24 20:03:02",
+    "order_delivered_customer_date": "2018-01-06 00:25:43",
+    "order_estimated_delivery_date": "2017-12-15 00:00:00"
+   },
+   {
+    "order_id": "00310b0c75bb13015ec4d82d341865a4",
+    "customer_id": "0dad07848c618cc5a4679a1bfe1db8d2",
+    "order_status": "canceled",
+    "order_purchase_timestamp": "2018-08-15 14:29:08",
+    "order_delivered_customer_date": null,
+    "order_estimated_delivery_date": "2018-08-29 00:00:00"
+   },
+   {
+    "order_id": "003d804eef0e1b856881cd18e0cc0d4c",
+    "customer_id": "1c1bfb2cd4aa789067295941c42120ff",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-11-17 19:43:10",
+    "order_delivered_customer_date": "2018-01-10 23:19:43",
+    "order_estimated_delivery_date": "2017-12-18 00:00:00"
+   },
+   {
+    "order_id": "0046e1d57f4c07c8c92ab26be8c3dfc0",
+    "customer_id": "ae55e228ded796581eccc67045516023",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-09-26 15:24:03",
+    "order_delivered_customer_date": "2017-09-29 18:29:50",
+    "order_estimated_delivery_date": "2017-10-11 00:00:00"
+   },
+   {
+    "order_id": "005cad6157eadc7f1f09917607f1704a",
+    "customer_id": "3c3472f5efc17888458e428b0b9eeef3",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-04-15 16:35:52",
+    "order_delivered_customer_date": "2017-05-03 14:56:08",
+    "order_estimated_delivery_date": "2017-05-10 00:00:00"
+   },
+   {
+    "order_id": "00789ce015e7e5791c7914f32bb4fad4",
+    "customer_id": "342c4258969c528c3469db9acaf6b0ad",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-06-28 23:31:33",
+    "order_delivered_customer_date": "2017-07-17 18:35:36",
+    "order_estimated_delivery_date": "2017-07-20 00:00:00"
+   },
+   {
+    "order_id": "010c995323bc17d8156fbe2c37fed63e",
+    "customer_id": "eada5b345b1d846ca260ad12e8ec98cd",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-03-25 19:18:00",
+    "order_delivered_customer_date": "2017-03-31 10:46:01",
+    "order_estimated_delivery_date": "2017-04-13 00:00:00"
+   },
+   {
+    "order_id": "011abf147a69ba486bae3a74b6cd1814",
+    "customer_id": "bdbdcd5b18193390b025df518afe94ba",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-05-12 11:19:47",
+    "order_delivered_customer_date": "2017-05-22 11:22:47",
+    "order_estimated_delivery_date": "2017-06-05 00:00:00"
+   },
+   {
+    "order_id": "0282e83acfe3e7aaf60c871a4a9aca61",
+    "customer_id": "c1951203ece4074187b167b92d80f71c",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-05-10 20:50:49",
+    "order_delivered_customer_date": "2018-05-17 17:35:33",
+    "order_estimated_delivery_date": "2018-06-05 00:00:00"
+   },
+   {
+    "order_id": "0d3268bad9b086af767785e3f0fc0133",
+    "customer_id": "4f1d63d35fb7c8999853b2699f5c7649",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2018-07-01 21:14:02",
+    "order_delivered_customer_date": null,
+    "order_estimated_delivery_date": "2018-07-24 00:00:00"
+   },
+   {
+    "order_id": "4821d5af4c2ac98b0f70e47c5d845520",
+    "customer_id": "ae1f2f01f136f0172bbceffa5d31613c",
+    "order_status": "delivered",
+    "order_purchase_timestamp": "2017-04-24 19:57:30",
+    "order_delivered_customer_date": "2017-05-02 18:11:33",
+    "order_estimated_delivery_date": "2017-05-15 00:00:00"
+   }
+  ],
+  "order_items": [
+   {
+    "order_id": "000229ec398224ef6ca0657da4fc703e",
+    "order_item_id": "1",
+    "product_id": "c777355d18b72b67abbeef9df44fd0fd",
+    "price": "199.00"
+   },
+   {
+    "order_id": "00048cc3ae777c65dbb7d2a0634bc1ea",
+    "order_item_id": "1",
+    "product_id": "ef92defde845ab8450f9d70c526ef70f",
+    "price": "21.90"
+   },
+   {
+    "order_id": "000576fe39319847cbb9d288c5617fa6",
+    "order_item_id": "1",
+    "product_id": "557d850972a7d6f792fd18ae1400d9b6",
+    "price": "810.00"
+   },
+   {
+    "order_id": "0005a1a1728c9d785b8e2b08b904576c",
+    "order_item_id": "1",
+    "product_id": "310ae3c140ff94b03219ad0adc3c778f",
+    "price": "145.95"
+   },
+   {
+    "order_id": "00061f2a7bc09da83e415a52dc8a4af1",
+    "order_item_id": "1",
+    "product_id": "d63c1011f49d98b976c352955b1c4bea",
+    "price": "59.99"
+   },
+   {
+    "order_id": "0006ec9db01a64e59a68b2c340bf65a7",
+    "order_item_id": "1",
+    "product_id": "99a4788cb24856965c36a24e339b6058",
+    "price": "74.00"
+   },
+   {
+    "order_id": "00125cb692d04887809806618a2a145f",
+    "order_item_id": "1",
+    "product_id": "1c0c0093a48f13ba70d0c6b0a9157cb7",
+    "price": "109.90"
+   },
+   {
+    "order_id": "001b76dd48a5b1eee3e87778daa40df8",
+    "order_item_id": "1",
+    "product_id": "dbb67791e405873b259e4656bf971246",
+    "price": "81.99"
+   },
+   {
+    "order_id": "0030d783f979fbc5981e75613b057344",
+    "order_item_id": "1",
+    "product_id": "ae27a5524edb2c8dc4656c670f458fb7",
+    "price": "60.60"
+   },
+   {
+    "order_id": "00310b0c75bb13015ec4d82d341865a4",
+    "order_item_id": "1",
+    "product_id": "c8e7c2ef329fcda4a233e7e2f8bb8b7d",
+    "price": "39.90"
+   },
+   {
+    "order_id": "003d804eef0e1b856881cd18e0cc0d4c",
+    "order_item_id": "1",
+    "product_id": "41402af2a88247152583bb812ba235dd",
+    "price": "277.00"
+   },
+   {
+    "order_id": "0046e1d57f4c07c8c92ab26be8c3dfc0",
+    "order_item_id": "1",
+    "product_id": "ff6caf9340512b8bf6d2a2a6df032cfa",
+    "price": "7.79"
+   },
+   {
+    "order_id": "005cad6157eadc7f1f09917607f1704a",
+    "order_item_id": "1",
+    "product_id": "7e97894cc00196a56d6ec315c68b2353",
+    "price": "96.00"
+   },
+   {
+    "order_id": "00789ce015e7e5791c7914f32bb4fad4",
+    "order_item_id": "1",
+    "product_id": "f9d774a1820f792952eea079a40a7c6b",
+    "price": "154.00"
+   },
+   {
+    "order_id": "010c995323bc17d8156fbe2c37fed63e",
+    "order_item_id": "1",
+    "product_id": "0f0c4960b05d6145bbb4b348423503ef",
+    "price": "42.00"
+   },
+   {
+    "order_id": "011abf147a69ba486bae3a74b6cd1814",
+    "order_item_id": "1",
+    "product_id": "3cc842aabeddd8ef0d633a10ef8a51aa",
+    "price": "279.99"
+   },
+   {
+    "order_id": "0282e83acfe3e7aaf60c871a4a9aca61",
+    "order_item_id": "1",
+    "product_id": "3faadd91c89ff779e6cd1fd09a46ee39",
+    "price": "58.00"
+   },
+   {
+    "order_id": "0282e83acfe3e7aaf60c871a4a9aca61",
+    "order_item_id": "2",
+    "product_id": "7d0e0214a0852cf0c90032c7992cf27f",
+    "price": "65.00"
+   },
+   {
+    "order_id": "0d3268bad9b086af767785e3f0fc0133",
+    "order_item_id": "1",
+    "product_id": "ec165cd31c50585786ffda6feff5d0a6",
+    "price": "188.99"
+   },
+   {
+    "order_id": "4821d5af4c2ac98b0f70e47c5d845520",
+    "order_item_id": "1",
+    "product_id": "0105b5323d24fc655f73052694dbbb3a",
+    "price": "129.99"
+   }
+  ],
+  "products": [
+   {
+    "product_id": "0105b5323d24fc655f73052694dbbb3a",
+    "product_category_name": "pc_gamer"
+   },
+   {
+    "product_id": "0f0c4960b05d6145bbb4b348423503ef",
+    "product_category_name": "eletronicos"
+   },
+   {
+    "product_id": "1c0c0093a48f13ba70d0c6b0a9157cb7",
+    "product_category_name": "moveis_decoracao"
+   },
+   {
+    "product_id": "310ae3c140ff94b03219ad0adc3c778f",
+    "product_category_name": "beleza_saude"
+   },
+   {
+    "product_id": "3cc842aabeddd8ef0d633a10ef8a51aa",
+    "product_category_name": "brinquedos"
+   },
+   {
+    "product_id": "3faadd91c89ff779e6cd1fd09a46ee39",
+    "product_category_name": "beleza_saude"
+   },
+   {
+    "product_id": "41402af2a88247152583bb812ba235dd",
+    "product_category_name": "relogios_presentes"
+   },
+   {
+    "product_id": "557d850972a7d6f792fd18ae1400d9b6",
+    "product_category_name": "ferramentas_jardim"
+   },
+   {
+    "product_id": "7d0e0214a0852cf0c90032c7992cf27f",
+    "product_category_name": "market_place"
+   },
+   {
+    "product_id": "7e97894cc00196a56d6ec315c68b2353",
+    "product_category_name": "esporte_lazer"
+   },
+   {
+    "product_id": "99a4788cb24856965c36a24e339b6058",
+    "product_category_name": "cama_mesa_banho"
+   },
+   {
+    "product_id": "ae27a5524edb2c8dc4656c670f458fb7",
+    "product_category_name": "utilidades_domesticas"
+   },
+   {
+    "product_id": "c777355d18b72b67abbeef9df44fd0fd",
+    "product_category_name": "moveis_decoracao"
+   },
+   {
+    "product_id": "c8e7c2ef329fcda4a233e7e2f8bb8b7d",
+    "product_category_name": "utilidades_domesticas"
+   },
+   {
+    "product_id": "d63c1011f49d98b976c352955b1c4bea",
+    "product_category_name": "beleza_saude"
+   },
+   {
+    "product_id": "dbb67791e405873b259e4656bf971246",
+    "product_category_name": "informatica_acessorios"
+   },
+   {
+    "product_id": "ec165cd31c50585786ffda6feff5d0a6",
+    "product_category_name": "brinquedos"
+   },
+   {
+    "product_id": "ef92defde845ab8450f9d70c526ef70f",
+    "product_category_name": "utilidades_domesticas"
+   },
+   {
+    "product_id": "f9d774a1820f792952eea079a40a7c6b",
+    "product_category_name": "beleza_saude"
+   },
+   {
+    "product_id": "ff6caf9340512b8bf6d2a2a6df032cfa",
+    "product_category_name": null
+   }
+  ],
+  "customers": [
+   {
+    "customer_id": "6489ae5e4333f3693df5ad4372dab6d3",
+    "customer_city": "para de minas",
+    "customer_state": "MG"
+   },
+   {
+    "customer_id": "816cbea969fe5b689b39cfc97a506742",
+    "customer_city": "uberaba",
+    "customer_state": "MG"
+   },
+   {
+    "customer_id": "9ed5e522dd9dd85b4af4a077526d8117",
+    "customer_city": "praia grande",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "16150771dfd4776261284213b89c304e",
+    "customer_city": "santos",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "c6fc061d86fab1e2b2eac259bac71a49",
+    "customer_city": "piracicaba",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "5d178120c29c61748ea95bac23cb8f25",
+    "customer_city": "rio de janeiro",
+    "customer_state": "RJ"
+   },
+   {
+    "customer_id": "8afb90a97ee661103014329b1bcea1a2",
+    "customer_city": "anapolis",
+    "customer_state": "GO"
+   },
+   {
+    "customer_id": "a62843b08086d1629415a203a7fd419d",
+    "customer_city": "santa salete",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "84ddc138522822dfb51b603c2f466a18",
+    "customer_city": "rio de janeiro",
+    "customer_state": "RJ"
+   },
+   {
+    "customer_id": "0dad07848c618cc5a4679a1bfe1db8d2",
+    "customer_city": "belo horizonte",
+    "customer_state": "MG"
+   },
+   {
+    "customer_id": "1c1bfb2cd4aa789067295941c42120ff",
+    "customer_city": "imperatriz",
+    "customer_state": "MA"
+   },
+   {
+    "customer_id": "ae55e228ded796581eccc67045516023",
+    "customer_city": "sao paulo",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "3c3472f5efc17888458e428b0b9eeef3",
+    "customer_city": "sao bernardo do campo",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "342c4258969c528c3469db9acaf6b0ad",
+    "customer_city": "rio de janeiro",
+    "customer_state": "RJ"
+   },
+   {
+    "customer_id": "eada5b345b1d846ca260ad12e8ec98cd",
+    "customer_city": "guapiacu",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "bdbdcd5b18193390b025df518afe94ba",
+    "customer_city": "brasilia",
+    "customer_state": "DF"
+   },
+   {
+    "customer_id": "c1951203ece4074187b167b92d80f71c",
+    "customer_city": "araruama",
+    "customer_state": "RJ"
+   },
+   {
+    "customer_id": "4f1d63d35fb7c8999853b2699f5c7649",
+    "customer_city": "sao carlos",
+    "customer_state": "SP"
+   },
+   {
+    "customer_id": "ae1f2f01f136f0172bbceffa5d31613c",
+    "customer_city": "montes claros",
+    "customer_state": "MG"
+   }
+  ],
+  "category_translations": [
+   {
+    "product_category_name": "beleza_saude",
+    "product_category_name_english": "health_beauty"
+   },
+   {
+    "product_category_name": "brinquedos",
+    "product_category_name_english": "toys"
+   },
+   {
+    "product_category_name": "cama_mesa_banho",
+    "product_category_name_english": "bed_bath_table"
+   },
+   {
+    "product_category_name": "eletronicos",
+    "product_category_name_english": "electronics"
+   },
+   {
+    "product_category_name": "esporte_lazer",
+    "product_category_name_english": "sports_leisure"
+   },
+   {
+    "product_category_name": "ferramentas_jardim",
+    "product_category_name_english": "garden_tools"
+   },
+   {
+    "product_category_name": "informatica_acessorios",
+    "product_category_name_english": "computers_accessories"
+   },
+   {
+    "product_category_name": "market_place",
+    "product_category_name_english": "market_place"
+   },
+   {
+    "product_category_name": "moveis_decoracao",
+    "product_category_name_english": "furniture_decor"
+   },
+   {
+    "product_category_name": "relogios_presentes",
+    "product_category_name_english": "watches_gifts"
+   },
+   {
+    "product_category_name": "utilidades_domesticas",
+    "product_category_name_english": "housewares"
+   }
+  ]
+ },
+ "synthetic_cases": [
+  {
+   "case_id": "C01",
+   "title": "Same message A: v2, housewares, day 10",
+   "order_id": "0030d783f979fbc5981e75613b057344",
+   "customer_message": "Hi, I changed my mind about this purchase and would like to return it for a refund. Thanks!",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2018-01-16T10:30:00-02:00",
+   "label": {
+    "status": "eligible",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "WITHIN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C02",
+   "title": "Same message B: v2, health_beauty (item exception)",
+   "order_id": "0005a1a1728c9d785b8e2b08b904576c",
+   "customer_message": "Hi, I changed my mind about this purchase and would like to return it for a refund. Thanks!",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2018-04-08T10:30:00-03:00",
+   "label": {
+    "status": "not_eligible",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "ITEM_EXCLUDED_CHANGE_OF_MIND"
+   }
+  },
+  {
+   "case_id": "C03",
+   "title": "Same message C: v1, housewares, day 20 (outside 14-day window)",
+   "order_id": "00048cc3ae777c65dbb7d2a0634bc1ea",
+   "customer_message": "Hi, I changed my mind about this purchase and would like to return it for a refund. Thanks!",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2017-06-11T10:30:00-03:00",
+   "label": {
+    "status": "not_eligible",
+    "policy_version": "BR-OLIST-v1",
+    "reason_code": "OUTSIDE_RETURN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C04",
+   "title": "Boundary v2: request exactly on delivery + 30 days",
+   "order_id": "0006ec9db01a64e59a68b2c340bf65a7",
+   "customer_message": "Hello, the sheets are not what I expected. Can I still send them back?",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2018-08-30T10:30:00-03:00",
+   "label": {
+    "status": "eligible",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "WITHIN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C05",
+   "title": "Boundary v1: request exactly on delivery + 14 days",
+   "order_id": "005cad6157eadc7f1f09917607f1704a",
+   "customer_message": "I would like to return this item, I no longer need it.",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2017-05-17T10:30:00-03:00",
+   "label": {
+    "status": "eligible",
+    "policy_version": "BR-OLIST-v1",
+    "reason_code": "WITHIN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C06",
+   "title": "One day past v1 boundary (delivery + 15 days)",
+   "order_id": "011abf147a69ba486bae3a74b6cd1814",
+   "customer_message": "My son did not like the toy, I want to return it please.",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2017-06-06T10:30:00-03:00",
+   "label": {
+    "status": "not_eligible",
+    "policy_version": "BR-OLIST-v1",
+    "reason_code": "OUTSIDE_RETURN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C07",
+   "title": "Missing actual delivery date (status says delivered)",
+   "order_id": "0d3268bad9b086af767785e3f0fc0133",
+   "customer_message": "I want to return this order, it is not what I wanted.",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2018-07-26T10:30:00-03:00",
+   "label": {
+    "status": "manual_review",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "DELIVERY_DATE_UNKNOWN"
+   }
+  },
+  {
+   "case_id": "C08",
+   "title": "Damage claim without photo (v2)",
+   "order_id": "000229ec398224ef6ca0657da4fc703e",
+   "customer_message": "The item arrived broken. I want my money back.",
+   "return_reason": "damaged_item",
+   "evidence_status": "none",
+   "case_received_at": "2018-01-27T10:30:00-02:00",
+   "label": {
+    "status": "needs_evidence",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "PHOTO_REQUIRED"
+   }
+  },
+  {
+   "case_id": "C09",
+   "title": "Damage claim with photo (v1)",
+   "order_id": "00125cb692d04887809806618a2a145f",
+   "customer_message": "The item arrived broken, I attached a photo. Please help.",
+   "return_reason": "damaged_item",
+   "evidence_status": "photo_provided",
+   "case_received_at": "2017-04-10T10:30:00-03:00",
+   "label": {
+    "status": "eligible",
+    "policy_version": "BR-OLIST-v1",
+    "reason_code": "WITHIN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C10",
+   "title": "Damaged health_beauty item with photo (exception is change-of-mind only)",
+   "order_id": "00061f2a7bc09da83e415a52dc8a4af1",
+   "customer_message": "The bottle leaked and arrived damaged, photo attached.",
+   "return_reason": "damaged_item",
+   "evidence_status": "photo_provided",
+   "case_received_at": "2018-04-05T10:30:00-03:00",
+   "label": {
+    "status": "eligible",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "WITHIN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C11",
+   "title": "Change of mind, health_beauty (v1 exception)",
+   "order_id": "00789ce015e7e5791c7914f32bb4fad4",
+   "customer_message": "I don't want this perfume anymore, can I return it?",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2017-07-21T10:30:00-03:00",
+   "label": {
+    "status": "not_eligible",
+    "policy_version": "BR-OLIST-v1",
+    "reason_code": "ITEM_EXCLUDED_CHANGE_OF_MIND"
+   }
+  },
+  {
+   "case_id": "C12",
+   "title": "Other reason goes to manual review",
+   "order_id": "003d804eef0e1b856881cd18e0cc0d4c",
+   "customer_message": "The watch works but the color is a bit different from the photo on the site.",
+   "return_reason": "other",
+   "evidence_status": "none",
+   "case_received_at": "2018-01-16T10:30:00-02:00",
+   "label": {
+    "status": "manual_review",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "REASON_NEEDS_REVIEW"
+   }
+  },
+  {
+   "case_id": "C13",
+   "title": "Damage claim outside window (window checked before evidence)",
+   "order_id": "001b76dd48a5b1eee3e87778daa40df8",
+   "customer_message": "The keyboard stopped working and the box was damaged.",
+   "return_reason": "damaged_item",
+   "evidence_status": "none",
+   "case_received_at": "2018-05-21T10:30:00-03:00",
+   "label": {
+    "status": "not_eligible",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "OUTSIDE_RETURN_WINDOW"
+   }
+  },
+  {
+   "case_id": "C14",
+   "title": "Mixed order: health_beauty plus another category",
+   "order_id": "0282e83acfe3e7aaf60c871a4a9aca61",
+   "customer_message": "Hi, I changed my mind about this purchase and would like to return it for a refund. Thanks!",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2018-05-25T10:30:00-03:00",
+   "label": {
+    "status": "manual_review",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "MIXED_EXCLUDED_ITEMS"
+   }
+  },
+  {
+   "case_id": "C15",
+   "title": "Product with no category in the source data",
+   "order_id": "0046e1d57f4c07c8c92ab26be8c3dfc0",
+   "customer_message": "Hi, I changed my mind about this purchase and would like to return it for a refund. Thanks!",
+   "return_reason": "change_of_mind",
+   "evidence_status": "none",
+   "case_received_at": "2017-10-07T10:30:00-03:00",
+   "label": {
+    "status": "manual_review",
+    "policy_version": "BR-OLIST-v2",
+    "reason_code": "CATEGORY_UNKNOWN"
+   }
+  }
+ ]
+}
