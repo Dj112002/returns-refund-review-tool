@@ -10,7 +10,7 @@ from typing import Literal, Optional
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
@@ -113,6 +113,11 @@ def save_review(case_id: str, body: ReviewIn, request: Request):
     saved.pop("rule_result_json", None)
     return {"saved": saved, "reviews": history,
             "note": "Review recorded. No refund was executed and no reply was sent."}
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(HERE / "static" / "favicon.ico", media_type="image/x-icon")
 
 
 @app.get("/healthz")

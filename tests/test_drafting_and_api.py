@@ -51,7 +51,10 @@ def test_llm_text_that_fails_checks_falls_back(policies, monkeypatch):
 
 
 def test_review_page_and_seeded_case(client):
-    assert client.get("/").status_code == 200
+    page = client.get("/")
+    assert page.status_code == 200 and "favicon.svg" in page.text
+    assert client.get("/favicon.ico").headers["content-type"] == "image/x-icon"
+    assert client.get("/static/apple-touch-icon.png").status_code == 200
     data = client.get("/api/cases/C07/review").json()
     assert data["result"]["status"] == "manual_review"
     assert "actual_delivery_date" in data["order_missing"]
