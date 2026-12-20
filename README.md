@@ -127,8 +127,11 @@ rules. Read this as a regression check, not as evidence that the rules generaliz
 Draft consistency (`docs/draft_consistency.md`, generated with `check_drafts --llm` and
 `claude-haiku-5-5`): all 15 replies used AI text, and all 15 pass the automatic structural checks.
 Any AI text that fails the checks is replaced by the template and kept in the report as
-"Rejected AI text". The **manual semantic review** column stays `pending` until a person reads
-the replies. AI output varies between runs, so a re-run can produce different wording.
+"Rejected AI text". **Manual semantic review** (by a person, recorded in the report): 13 of 15
+replies agree with their rule result; 2 have minor wording problems (C09 claims the photo was
+reviewed, C10 says "approved" instead of eligible). These are the kind of issues the automatic
+checks cannot catch, which is why a reviewer approves every reply. AI output varies between runs,
+and re-running `check_drafts` overwrites the report, including the review column.
 
 Seeded cases cover: identical messages with different outcomes (C01/C02/C03, plus C14/C15), exact
 boundaries (C04 day 30 of v2, C05 day 14 of v1, C06 day 15), missing delivery (C07), both policy
