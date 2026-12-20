@@ -56,6 +56,10 @@ def test_review_page_and_seeded_case(client):
     # Asset links must be relative: behind Azure's HTTPS proxy, absolute http:// links get blocked.
     assert "http://" not in page.text and 'href="/static/app.css"' in page.text
     assert "Built by" in page.text and "https://www.linkedin.com/in/junaidaftab11/" in page.text
+    # LinkedIn and GitHub icons sit inside the credit links, hidden from screen readers.
+    credit = page.text.split('class="credit"', 1)[1].split("</p>", 1)[0]
+    assert credit.count('aria-hidden="true" focusable="false"') == 2
+    assert 'd="M20.447 20.452' in credit and 'd="M12 .297' in credit
     assert client.get("/favicon.ico").headers["content-type"] == "image/x-icon"
     assert client.get("/static/apple-touch-icon.png").status_code == 200
     data = client.get("/api/cases/C07/review").json()
