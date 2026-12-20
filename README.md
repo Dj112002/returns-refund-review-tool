@@ -2,6 +2,7 @@
 
 **Live demo:** https://returns-review-ja-aygvcybdchf7hrau.westus3-01.azurewebsites.net
 (Azure App Service, Free F1: the first load after idle can take up to a minute. Try `/?case=C04`.)
+Walkthrough for showing it to someone: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
 A single-screen reviewer tool. Enter an order ID and customer message (plus a return reason and
 evidence status), and the tool shows:
@@ -149,7 +150,7 @@ app/templates/  single review page          app/static/  CSS + JS
 data/fixture/   demo_fixture.json (committed) + scenarios.json (synthetic specs and labels)
 scripts/        build_fixture, evaluate, check_drafts
 tests/          pytest suite
-docs/           AZURE_DEPLOY.md, draft_consistency.md
+docs/           AZURE_DEPLOY.md, DEMO_SCRIPT.md, draft_consistency.md
 ```
 
 Never committed: `archive/`, `*.sqlite`, `.env`, `.venv/` (see `.gitignore`).
