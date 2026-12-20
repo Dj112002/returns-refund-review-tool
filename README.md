@@ -1,5 +1,8 @@
 # Returns and Refund Review Tool (MVP)
 
+**Live demo:** https://returns-review-ja-aygvcybdchf7hrau.westus3-01.azurewebsites.net
+(Azure App Service, Free F1: the first load after idle can take up to a minute. Try `/?case=C04`.)
+
 A single-screen reviewer tool. Enter an order ID and customer message (plus a return reason and
 evidence status), and the tool shows:
 

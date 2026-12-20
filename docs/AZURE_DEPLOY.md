@@ -1,7 +1,16 @@
 # Deploying to Azure App Service (Linux, built-in Python, F1 Free)
 
-These are instructions only. Nothing here has been run, and no Azure resources exist yet.
-Replace `<rg>`, `<app-name>` and `<region>` with your own values.
+The live demo was deployed with the Azure portal: Web App (Python 3.13, Linux, Free F1,
+West US 3), the app settings and startup command below, and **Deployment Center → GitHub**.
+Deployment Center added `.github/workflows/main_returns-review-ja.yml`, so every push to `main`
+redeploys through GitHub Actions.
+
+If the first workflow run fails at **Login to Azure** with "No subscriptions found", the new
+deployment identity's permissions have not taken effect yet. Wait a few minutes and re-run the
+failed job (GitHub → Actions → the run → **Re-run failed jobs**).
+
+The CLI commands below are an alternative to the portal. Replace `<rg>`, `<app-name>` and
+`<region>` with your own values.
 
 ## What runs where
 
