@@ -55,6 +55,7 @@ def test_review_page_and_seeded_case(client):
     assert page.status_code == 200 and "favicon.svg" in page.text
     # Asset links must be relative: behind Azure's HTTPS proxy, absolute http:// links get blocked.
     assert "http://" not in page.text and 'href="/static/app.css"' in page.text
+    assert "Built by" in page.text and "https://www.linkedin.com/in/junaidaftab11/" in page.text
     assert client.get("/favicon.ico").headers["content-type"] == "image/x-icon"
     assert client.get("/static/apple-touch-icon.png").status_code == 200
     data = client.get("/api/cases/C07/review").json()

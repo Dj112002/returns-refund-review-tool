@@ -231,4 +231,8 @@ kbd { font: inherit; font-size: .7rem; padding: .05rem .35rem; border-radius: 5p
 .toast-ok { background: #1d2939; } .toast-error { background: var(--red); }
 .toast.out { opacity: 0; transform: translateY(6px); }
 .foot { color: var(--muted); font-size: .78rem; text-align: center; padding: .5rem 1.5rem 2rem; max-width: 900px; margin: 0 auto; }
+.credit { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .6rem; margin: .9rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .75rem; }
+.credit strong { color: var(--ink); font-weight: 600; }
+.credit a { color: var(--muted); text-decoration: none; text-underline-offset: 3px; }
+.credit a:hover, .credit a:focus-visible { color: var(--brand); text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
